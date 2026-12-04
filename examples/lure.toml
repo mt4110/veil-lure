@@ -1,0 +1,30 @@
+# veil-lure example configuration (localhost only)
+#
+# canary_path and canary_token are intentionally omitted so each run
+# generates fresh 128-bit+ unpredictable values at startup.
+
+bind_addr = "127.0.0.1"
+port = 8080
+
+# Optional: persist a per-installation random token in a 0600 file.
+# token_file = "./veil-lure.token"
+
+# Bounded artificial stall applied only when a canary or continuation step matches.
+stall_delay_ms = 1500
+max_stall_ms = 5000
+max_stall_steps = 5
+
+# Upper bounds on concurrent TCP connections and concurrently sleeping stalls.
+max_connections = 64
+max_stalled_connections = 16
+
+# Append-only local JSON Lines file for canary evidence (created with 0600 on Unix).
+evidence_log_path = "./veil-lure-evidence.jsonl"
+evidence_stdout = false
+evidence_max_bytes = 10485760
+evidence_rate_limit_per_min = 60
+
+# Optional data-only lure packs loaded at startup.
+pack_dirs = [
+  "packs/api-docs-minimal",
+]

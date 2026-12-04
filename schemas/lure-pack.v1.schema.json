@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mt4110/veil-lure/schemas/lure-pack.v1.schema.json",
+  "title": "veil-lure Lure Pack Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "name", "description", "pages"],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "description": { "type": "string" },
+    "vars": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "content_type", "template"],
+        "properties": {
+          "path": { "type": "string", "pattern": "^/[^%\\s]*$" },
+          "content_type": { "type": "string" },
+          "template": { "type": "string", "minLength": 1 },
+          "status": { "type": "integer", "minimum": 200, "maximum": 499 }
+        }
+      }
+    }
+  }
+}

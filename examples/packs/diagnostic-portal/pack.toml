@@ -1,0 +1,12 @@
+schema_version = 1
+name = "diagnostic-portal"
+description = "Data-only pack mirror of the built-in fake diagnostics portal"
+
+[vars]
+service_label = "example-local-sandbox"
+
+[[pages]]
+path = "/portal-pack"
+content_type = "text/html; charset=utf-8"
+template = "index.html.tmpl"
+status = 200

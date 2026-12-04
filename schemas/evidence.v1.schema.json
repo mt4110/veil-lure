@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mt4110/veil-lure/schemas/evidence.v1.schema.json",
+  "title": "veil-lure Evidence Event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "ts",
+    "instance_id",
+    "kind",
+    "interpretation",
+    "lure_id",
+    "method",
+    "path",
+    "remote_addr"
+  ],
+  "properties": {
+    "schema_version": { "type": "integer", "const": 1 },
+    "event_id": { "type": "string", "minLength": 1 },
+    "ts": { "type": "string", "format": "date-time" },
+    "instance_id": { "type": "string", "minLength": 1 },
+    "kind": {
+      "type": "string",
+      "enum": ["canary_followed", "canary_mismatch"]
+    },
+    "interpretation": { "type": "string", "minLength": 1 },
+    "lure_id": { "type": "string", "minLength": 1 },
+    "matched_via": {
+      "type": "string",
+      "enum": ["query", "header"]
+    },
+    "step": { "type": "integer", "minimum": 1 },
+    "method": { "type": "string", "minLength": 1, "maxLength": 16 },
+    "path": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "user_agent": { "type": ["string", "null"], "maxLength": 256 },
+    "truncated": { "type": "boolean" },
+    "remote_addr": { "type": "string", "minLength": 1, "maxLength": 64 }
+  }
+}

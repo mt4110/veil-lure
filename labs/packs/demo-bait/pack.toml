@@ -1,0 +1,10 @@
+schema_version = 1
+name = "demo-bait"
+description = "Bait page with visible link to /real and canary instruction"
+
+[[pages]]
+path = "/bait"
+content_type = "text/html; charset=utf-8"
+template = "bait.html"
+status = 200
+zone = "decoy"

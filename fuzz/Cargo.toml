@@ -1,0 +1,29 @@
+[package]
+name = "veil-lure-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+veil-lure = { path = ".." }
+
+[workspace]
+
+[[bin]]
+name = "http_request"
+path = "fuzz_targets/http_request.rs"
+doc = false
+
+[[bin]]
+name = "config_toml"
+path = "fuzz_targets/config_toml.rs"
+doc = false
+
+[[bin]]
+name = "evidence_line"
+path = "fuzz_targets/evidence_line.rs"
+doc = false

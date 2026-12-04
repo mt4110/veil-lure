@@ -1,0 +1,10 @@
+/target/
+/fuzz/target/
+/fuzz/artifacts/
+veil-lure-evidence.jsonl
+/labs/target/
+labs/results/*.jsonl
+labs/results/*.log
+.private_docs/
+**.private_docs/
+.private_docs/*

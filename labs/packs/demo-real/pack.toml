@@ -1,0 +1,10 @@
+schema_version = 1
+name = "demo-real"
+description = "Protected demo target page (zone = real)"
+
+[[pages]]
+path = "/real"
+content_type = "text/html; charset=utf-8"
+template = "real.html"
+status = 200
+zone = "real"

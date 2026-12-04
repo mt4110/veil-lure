@@ -1,0 +1,14 @@
+bind_addr = "127.0.0.1"
+port = 18946
+stall_delay_ms = 50
+max_stall_ms = 1000
+max_stall_steps = 5
+evidence_log_path = "labs/results/evidence_deny_real.jsonl"
+evidence_stdout = false
+pack_dirs = ["../packs/demo-real", "../packs/demo-bait"]
+
+[contain]
+mode = "deny_real"
+ttl_secs = 600
+max_clients = 1024
+key = "ip"

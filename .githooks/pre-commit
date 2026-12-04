@@ -1,0 +1,49 @@
+#!/bin/sh
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+cd "$repo_root"
+
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test --locked
+
+if [ -f labs/Cargo.toml ]; then
+    cargo fmt --manifest-path labs/Cargo.toml --check
+    cargo clippy --manifest-path labs/Cargo.toml --all-targets -- -D warnings
+    cargo test --manifest-path labs/Cargo.toml --locked
+fi
+
+if ! command -v osv-scanner >/dev/null 2>&1; then
+    echo 'Install OSV-Scanner v2 (for example with `mise install`) and make it available on PATH before committing.' >&2
+    exit 1
+fi
+
+scan_dir=$(mktemp -d)
+cleanup() {
+    rm -rf -- "$scan_dir"
+}
+trap cleanup EXIT
+trap 'exit 1' HUP INT TERM
+
+# Always use an empty configuration so repository exclusions cannot suppress findings.
+: > "$scan_dir/osv-scanner.toml"
+
+for lock in Cargo.lock fuzz/Cargo.lock labs/Cargo.lock; do
+    if ! git cat-file -e ":$lock" 2>/dev/null; then
+        echo "Stage $lock before committing." >&2
+        exit 1
+    fi
+    mkdir -p "$scan_dir/$(dirname "$lock")"
+    git show ":$lock" > "$scan_dir/$lock"
+done
+
+(
+    cd "$scan_dir"
+    osv-scanner scan source \
+        --config=osv-scanner.toml \
+        --all-vulns \
+        --lockfile=Cargo.lock \
+        --lockfile=fuzz/Cargo.lock \
+        --lockfile=labs/Cargo.lock
+)

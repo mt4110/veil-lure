@@ -1,0 +1,13 @@
+schema_version = 1
+name = "api-docs-minimal"
+description = "Minimal dummy API reference decoy pack"
+
+[vars]
+api_host = "127.0.0.1:8080"
+notice = "Dummy documentation for local testing only"
+
+[[pages]]
+path = "/api-docs"
+content_type = "text/html; charset=utf-8"
+template = "docs.html.tmpl"
+status = 200

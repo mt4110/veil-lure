@@ -1,0 +1,4 @@
+bind_addr = "127.0.0.1"
+port = 8080
+stall_delay_ms = 100
+max_stall_ms = 500
