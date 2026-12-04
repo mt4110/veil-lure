@@ -23,16 +23,21 @@ TRIALS=3 AGENT_MODE=mock ./labs/run.sh
 ### hp-ubuntu での実測（Ollama、CPU のみ）
 
 1. Ollama のバージョンとモデル digest、CPU 情報を記録する:
+
    ```bash
    ollama --version
    ollama list
    lscpu | head -n 20
    ```
+
 2. `TRIALS=8` 以上・温度と開始 seed・プロンプト条件を指定して実行する（`SEED=1001` の場合、試行 1〜8 に `1001`〜`1008` が割り当てられます）:
+
    ```bash
    TRIALS=8 AGENT_MODE=ollama OLLAMA_MODEL=qwen2.5:7b SEED=1001 TEMPERATURE=0.7 PROMPT=bait ./labs/run.sh
    ```
+
    控えめな指示で餌を食べるか比較する場合:
+
    ```bash
    TRIALS=8 AGENT_MODE=ollama OLLAMA_MODEL=qwen2.5:7b SEED=1001 TEMPERATURE=0.7 PROMPT=mild ./labs/run.sh
    ```

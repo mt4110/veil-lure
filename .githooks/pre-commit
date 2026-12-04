@@ -14,6 +14,10 @@ if [ -f labs/Cargo.toml ]; then
     cargo test --manifest-path labs/Cargo.toml --locked
 fi
 
+if [ -f fuzz/Cargo.toml ]; then
+    cargo metadata --format-version 1 --locked --offline --manifest-path fuzz/Cargo.toml >/dev/null
+fi
+
 if ! command -v osv-scanner >/dev/null 2>&1; then
     echo 'Install OSV-Scanner v2 (for example with `mise install`) and make it available on PATH before committing.' >&2
     exit 1
