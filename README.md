@@ -1,6 +1,6 @@
 # veil-lure
 
-> **言語 / Language**: 日本語（メイン） | [English (Sub)](README_EN.md)
+> **日本語（メイン）** | [English (Sub)](README_EN.md) | [セキュリティ (SECURITY.md)](SECURITY.md) | [ライセンス (LICENSE)](LICENSE) | [変更履歴 (CHANGELOG.md)](CHANGELOG.md) | [コントリビュート (CONTRIBUTING.md)](CONTRIBUTING.md) | [ベンチマーク](docs/benchmarks.md)
 
 **攻撃側 AI エージェントが「読んだ指示に従い得る」性質を、検知の手がかりと安全な足止め・閉じ込めに変える、ローカル完結・単一バイナリの HTTP おとりサーバ（Rust）。**
 

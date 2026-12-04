@@ -1,6 +1,6 @@
 # veil-lure
 
-> **Language**: [日本語 (Main)](README.md) | English (Sub)
+> [日本語 (Main)](README.md) | **English (Sub)** | [Security (SECURITY.md)](SECURITY.md) | [License (LICENSE)](LICENSE) | [Changelog (CHANGELOG.md)](CHANGELOG.md) | [Contributing (CONTRIBUTING.md)](CONTRIBUTING.md) | [Benchmarks](docs/benchmarks.md)
 
 **A local-first, single-binary HTTP decoy server in Rust that turns an AI agent's tendency to follow read instructions into local detection clues, bounded response stalling, and optional in-process containment.**
 
