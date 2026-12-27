@@ -25,15 +25,37 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Verify tag matches Cargo.toml
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(cargo metadata --locked --no-deps --format-version 1 |
+            jq -er '.packages[] | select(.name == "veil-lure") | .version')
+          expected_tag="v${version}"
+          if [[ "${GITHUB_REF}" == refs/tags/v* && "${GITHUB_REF_NAME}" != "${expected_tag}" ]]; then
+            printf 'Tag %s does not match Cargo.toml version %s (expected %s)\n' \
+              "${GITHUB_REF_NAME}" "${version}" "${expected_tag}" >&2
+            exit 1
+          fi
+          printf 'version=%s\n' "${version}" >> "${GITHUB_OUTPUT}"
       - name: Build, verify, and package
         env:
           PLATFORM: ${{ matrix.platform }}
+          EXPECTED_VERSION: ${{ steps.version.outputs.version }}
         shell: bash
         run: |
-          version=$(cargo metadata --locked --no-deps --format-version 1 | jq -er '.packages[0].version')
+          set -euo pipefail
+          version="${EXPECTED_VERSION}"
           cargo test --locked
           cargo build --release --locked
-          target/release/veil-lure --version
+          version_output=$(target/release/veil-lure --version)
+          printf '%s\n' "${version_output}"
+          if [[ "${version_output}" != *"${version}"* ]]; then
+            printf 'Binary --version output %q does not contain expected version %q\n' \
+              "${version_output}" "${version}" >&2
+            exit 1
+          fi
           name="veil-lure-$version-$PLATFORM"
           mkdir -p "dist/$name"
           install -m 755 target/release/veil-lure "dist/$name/veil-lure"

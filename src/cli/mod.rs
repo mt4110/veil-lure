@@ -18,7 +18,11 @@ pub fn run_from_env() -> ExitCode {
             ExitCode::SUCCESS
         }
         Ok(CliCommand::Version) => {
-            println!("veil-lure {}", env!("CARGO_PKG_VERSION"));
+            println!(
+                "veil-lure {} (commit {})",
+                env!("CARGO_PKG_VERSION"),
+                env!("VEIL_GIT_SHA")
+            );
             ExitCode::SUCCESS
         }
         Ok(CliCommand::Serve {
