@@ -19,7 +19,7 @@ fuzz_target!(|data: &[u8]| {
         method,
         "/fuzz",
         Some(input.clone()),
-        Some(input),
+        Some(input.clone()),
         "127.0.0.1:1234",
         None,
     );
