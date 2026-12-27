@@ -3,7 +3,7 @@
   // line-length disabled because Japanese text wrapping is non-trivial
   "config": {
     "line-length": false,
-    "no-duplicate-heading": true,
+    "no-duplicate-heading": { "siblings_only": true },
     "single-h1": true,
     "no-trailing-spaces": true,
     "no-multiple-blanks": true

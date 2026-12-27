@@ -11,6 +11,10 @@ if [ -f labs/Cargo.toml ]; then
     cargo test --manifest-path labs/Cargo.toml --locked
 fi
 
+if [ -f fuzz/Cargo.toml ]; then
+    cargo metadata --format-version 1 --locked --manifest-path fuzz/Cargo.toml >/dev/null
+fi
+
 if command -v cargo-deny >/dev/null 2>&1; then
     cargo-deny check licenses bans sources
 elif [ -x "$HOME/.cargo/bin/cargo-deny" ]; then
