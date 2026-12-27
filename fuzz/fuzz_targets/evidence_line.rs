@@ -10,11 +10,16 @@ use veil_lure::evidence::{
 
 fuzz_target!(|data: &[u8]| {
     let input = String::from_utf8_lossy(data).into_owned();
+    let method = if input.is_empty() {
+        "GET"
+    } else {
+        input.as_str()
+    };
     let req = RequestView::new(
-        &input,
+        method,
         "/fuzz",
-        None,
         Some(input.clone()),
+        Some(input),
         "127.0.0.1:1234",
         None,
     );
